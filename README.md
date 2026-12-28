@@ -138,4 +138,4 @@ Running over `http://localhost` ensures consistent `localStorage` behavior acros
 ![TECHSPRINT Question Screen](Screenshots/quiz.png)
 
 ### Results Screen
-![TECHSPRINT Results Screen](Screenshots/results.png)
+![TECHSPRINT Results Screen](Screenshots/result.png)
