@@ -132,10 +132,10 @@ Running over `http://localhost` ensures consistent `localStorage` behavior acros
 > Add your captured screenshots into a `screenshots/` folder at the project root using the filenames below.
 
 ### Start Screen
-![TECHSPRINT Start Screen](screenshots/home.png)
+![TECHSPRINT Start Screen](Screenshots/home.png)
 
 ### Question Screen
-![TECHSPRINT Question Screen](screenshots/quiz.png)
+![TECHSPRINT Question Screen](Screenshots/quiz.png)
 
 ### Results Screen
-![TECHSPRINT Results Screen](screenshots/results.png)
+![TECHSPRINT Results Screen](Screenshots/results.png)
