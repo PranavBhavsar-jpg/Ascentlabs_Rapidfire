@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TECHSPRINT – The Ultimate Tech Quiz. Test your knowledge of computers, JavaScript, HTML, CSS, programming, and the internet in a fast-paced dark-themed quiz.">
+  <title>TECHSPRINT – The Ultimate Tech Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative Ambient Background -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="glow-orb glow-orb-purple"></div>
+    <div class="glow-orb glow-orb-blue"></div>
+    <div class="glow-orb glow-orb-cyan"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <button type="button" id="brand-home-btn" class="brand-mini" aria-label="Go to TECHSPRINT home screen">
+        <span class="brand-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="brand-mini-text">TECH<span class="text-gradient">SPRINT</span></span>
+      </button>
+
+      <div class="top-bar-actions">
+        <div class="best-score-chip" aria-live="polite" title="Saved Highest Score">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span>Best: <strong id="header-high-score">0 / 10</strong></span>
+        </div>
+
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="icon-btn"
+          aria-pressed="true"
+          aria-label="Mute sound effects"
+          title="Toggle Sound Effects"
+        >
+          <svg id="sound-icon-on" class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" class="icon-md hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Centered Content -->
+    <main class="main-container">
+      <!-- ==================== 1. START SCREEN ==================== -->
+      <section id="start-screen" class="screen glass-card active" aria-labelledby="start-title">
+        <div class="start-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>The Ultimate Tech Quiz</span>
+        </div>
+
+        <h1 id="start-title" class="hero-title">
+          TECH<span class="text-gradient">SPRINT</span>
+        </h1>
+        <p class="hero-tagline">Think Fast. Answer Smart.</p>
+
+        <p class="hero-description">
+          Put your skills to the test across computer fundamentals, JavaScript, HTML &amp; CSS,
+          programming concepts, and modern internet technology.
+        </p>
+
+        <div class="info-grid" role="list" aria-label="Quiz details">
+          <div class="info-tile" role="listitem">
+            <span class="info-icon info-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </span>
+            <div>
+              <div class="info-value">10 Questions</div>
+              <div class="info-label">Shuffled each run</div>
+            </div>
+          </div>
+
+          <div class="info-tile" role="listitem">
+            <span class="info-icon info-icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <div>
+              <div class="info-value">15 Seconds</div>
+              <div class="info-label">Per question</div>
+            </div>
+          </div>
+
+          <div class="info-tile" role="listitem">
+            <span class="info-icon info-icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </span>
+            <div>
+              <div class="info-value" id="start-high-score">0 / 10</div>
+              <div class="info-label">Highest score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-tags" aria-label="Covered topics">
+          <span class="topic-tag">Computer Fundamentals</span>
+          <span class="topic-tag">JavaScript</span>
+          <span class="topic-tag">HTML &amp; CSS</span>
+          <span class="topic-tag">Programming</span>
+          <span class="topic-tag">Internet &amp; Tech</span>
+        </div>
+
+        <div class="start-actions">
+          <button type="button" id="start-quiz-btn" class="btn btn-primary btn-lg">
+            <span>Start Quiz</span>
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <p class="shortcut-hint">Tip: You can also press keys <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer quickly.</p>
+      </section>
+
+      <!-- ==================== 2. QUESTION SCREEN ==================== -->
+      <section id="question-screen" class="screen glass-card" aria-labelledby="question-text" aria-hidden="true">
+        <!-- Top Status Row -->
+        <div class="quiz-header">
+          <div class="quiz-meta-left">
+            <span id="question-counter" class="question-counter">Question 1 of 10</span>
+            <span id="question-category" class="category-badge">JavaScript</span>
+          </div>
+
+          <div class="quiz-meta-right">
+            <div class="score-pill" aria-live="polite">
+              <span class="score-label">Score</span>
+              <strong id="current-score" class="score-value">0</strong>
+            </div>
+
+            <div id="timer-badge" class="timer-ring-wrapper" aria-label="Seconds remaining" role="timer">
+              <svg class="timer-ring" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="timer-ring-track" cx="22" cy="22" r="18"></circle>
+                <circle id="timer-ring-progress" class="timer-ring-progress" cx="22" cy="22" r="18"></circle>
+              </svg>
+              <span id="timer-value" class="timer-value">15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="progress-track" role="progressbar" id="progress-bar-container" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" aria-label="Quiz progress">
+          <div id="progress-bar-fill" class="progress-fill"></div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="question-content" class="question-content">
+          <h2 id="question-text" class="question-text">Loading question...</h2>
+
+          <div id="options-container" class="options-grid" role="group" aria-label="Answer choices">
+            <!-- Buttons injected dynamically by script.js -->
+          </div>
+        </div>
+
+        <!-- Answer Feedback Banner -->
+        <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="assertive">
+          <div id="feedback-title" class="feedback-title"></div>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+        </div>
+
+        <!-- Footer Controls -->
+        <div class="quiz-footer">
+          <span class="footer-note" id="auto-advance-note">Select an option before the timer ends</span>
+          <button type="button" id="mid-restart-btn" class="btn btn-ghost btn-sm">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Restart</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 3. RESULTS SCREEN ==================== -->
+      <section id="results-screen" class="screen glass-card" aria-labelledby="results-title" aria-hidden="true">
+        <div class="results-top">
+          <div id="new-high-score-badge" class="new-record-badge hidden">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>New Highest Score!</span>
+          </div>
+
+          <div class="result-ring-container" aria-hidden="true">
+            <svg class="result-ring" viewBox="0 0 140 140">
+              <defs>
+                <linearGradient id="resultGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7"></stop>
+                  <stop offset="100%" stop-color="#38bdf8"></stop>
+                </linearGradient>
+              </defs>
+              <circle class="result-ring-track" cx="70" cy="70" r="58"></circle>
+              <circle id="result-ring-progress" class="result-ring-progress" cx="70" cy="70" r="58"></circle>
+            </svg>
+            <div class="result-ring-center">
+              <span id="results-percentage" class="result-percentage">0%</span>
+              <span class="result-percentage-label">Accuracy</span>
+            </div>
+          </div>
+
+          <h2 id="results-title" class="results-title">Quiz Complete!</h2>
+          <p id="performance-message" class="performance-message">Great effort!</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Final Score</span>
+            <strong id="final-score" class="stat-value text-gradient">0 / 10</strong>
+          </div>
+          <div class="stat-card stat-card-correct">
+            <span class="stat-label">Correct</span>
+            <strong id="correct-count" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card stat-card-incorrect">
+            <span class="stat-label">Incorrect</span>
+            <strong id="incorrect-count" class="stat-value">0</strong>
+            <span id="timeout-subtext" class="stat-subtext hidden"></span>
+          </div>
+          <div class="stat-card stat-card-gold">
+            <span class="stat-label">Best Score</span>
+            <strong id="results-high-score" class="stat-value">0 / 10</strong>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="restart-quiz-btn" class="btn btn-primary btn-lg">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Restart Quiz</span>
+          </button>
+
+          <button type="button" id="back-home-btn" class="btn btn-secondary btn-lg">
+            <span>Back to Home</span>
+          </button>
+        </div>
+
+        <!-- Expandable Answer Review -->
+        <div class="review-section">
+          <button
+            type="button"
+            id="toggle-review-btn"
+            class="btn btn-ghost btn-full review-toggle"
+            aria-expanded="false"
+            aria-controls="review-list"
+          >
+            <span>Review Answer Breakdown</span>
+            <svg id="review-chevron" class="icon-sm chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="review-list" class="review-list hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="app-footer">
+      <p>TECHSPRINT &middot; Portfolio Web Project &middot; Built with Vanilla HTML, CSS &amp; JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
